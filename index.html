@@ -99,18 +99,29 @@
 
       .index-list { display: grid; gap: 10px; }
       @media (min-width: 640px) { .index-list { grid-template-columns: repeat(2, 1fr); } }
-      .index a {
-        display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);
-        background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
-        box-shadow: var(--shadow); min-height: 44px;
+      .stage-option {
+        appearance: none; cursor: pointer; text-align: left; width: 100%;
+        display: flex; align-items: center; gap: 14px; color: var(--ink);
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px;
+        box-shadow: var(--shadow); min-height: 52px; font-family: inherit;
       }
-      .index a:active { transform: scale(.99); }
+      .stage-option:active { transform: scale(.99); }
+      .stage-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .stage-option.is-active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+      .stage-option.is-active .stage-badge { background: var(--accent); }
       .stage-badge {
         font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.3rem; line-height: 1;
         background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 10px 12px; white-space: nowrap;
       }
-      .index a .t { font-weight: 700; }
-      .index a .s { display: block; font-size: .85rem; color: var(--ink-soft); font-weight: 400; }
+      .stage-option .t { font-weight: 700; }
+      .stage-option .s { display: block; font-size: .85rem; color: var(--ink-soft); font-weight: 400; }
+      .stage-placeholder {
+        margin-top: 22px; border: 1.5px dashed var(--line); border-radius: 18px;
+        padding: 22px 18px; text-align: center; color: var(--ink-soft);
+        background: var(--card); font-size: .96rem;
+      }
+      .stage-placeholder[hidden] { display: none !important; }
+      .stage[hidden] { display: none !important; }
       .pill {
         margin-left: auto; font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap;
       }
@@ -164,43 +175,45 @@
       <section class="index" aria-label="關卡目錄">
         <h2>關卡目錄</h2>
 
-        <p class="index-step">先選章節</p>
+        <p class="index-step">1 · 先選章節</p>
         <div class="chapter-tabs" role="tablist" aria-label="選擇章節">
-          <button type="button" class="chapter-tab is-active" role="tab" aria-selected="true" aria-controls="panel-chapter-8 content-chapter-8" data-chapter="8" id="tab-chapter-8">
+          <button type="button" class="chapter-tab" role="tab" aria-selected="false" aria-controls="panel-chapter-8 content-chapter-8" data-chapter="8" id="tab-chapter-8">
             <span class="ch-num num">8</span>
             <span class="ch-t">第八章</span>
           </button>
         </div>
 
-        <div class="chapter-panel" id="panel-chapter-8" data-panel="8" role="tabpanel" aria-labelledby="tab-chapter-8">
-          <p class="index-step">再選關卡</p>
-          <div class="index-list">
-            <a href="#stage-8-20">
+        <div class="chapter-panel" id="panel-chapter-8" data-panel="8" role="tabpanel" aria-labelledby="tab-chapter-8" hidden>
+          <p class="index-step">2 · 再選關卡</p>
+          <div class="index-list" role="group" aria-label="選擇關卡">
+            <button type="button" class="stage-option" data-stage="stage-8-20" aria-pressed="false">
               <span class="stage-badge">8-20～22</span>
               <span class="t">第 8 章 · 第 20～22 關<span class="s">Lv 150 過關 · 15 隻上陣</span></span>
               <span class="pill done">已過關</span>
-            </a>
-            <a href="#stage-8-23">
+            </button>
+            <button type="button" class="stage-option" data-stage="stage-8-23" aria-pressed="false">
               <span class="stage-badge">8-23</span>
               <span class="t">第 8 章 · 第 23 關<span class="s">Lv 150 過關 · 15 隻上陣</span></span>
               <span class="pill done">已過關</span>
-            </a>
-            <a href="#stage-8-23-alt">
+            </button>
+            <button type="button" class="stage-option" data-stage="stage-8-23-alt" aria-pressed="false">
               <span class="stage-badge">8-23～25</span>
               <span class="t">第 8 章 · 第 23～25 關<span class="s">Lv 150 過關 · 15 隻上陣</span></span>
               <span class="pill done">已過關</span>
-            </a>
+            </button>
           </div>
         </div>
       </section>
 
-      <div class="chapter-content" id="content-chapter-8" data-content="8">
+      <div class="stage-placeholder" id="stage-placeholder">先選章節，再選關卡，就會顯示那一關的陣容。</div>
+
+      <div class="chapter-content" id="content-chapter-8" data-content="8" hidden>
         <div class="chapter-heading">
           <h2>第八章</h2>
           <span>共 3 關</span>
         </div>
 
-        <article class="stage" id="stage-8-20">
+        <article class="stage" id="stage-8-20" hidden>
           <div class="stage-head">
             <div class="stage-title">
               <span class="stage-badge">8-20～22</span>
@@ -220,7 +233,7 @@
           </div>
         </article>
 
-        <article class="stage" id="stage-8-23">
+        <article class="stage" id="stage-8-23" hidden>
           <div class="stage-head">
             <div class="stage-title">
               <span class="stage-badge">8-23</span>
@@ -240,7 +253,7 @@
           </div>
         </article>
 
-        <article class="stage" id="stage-8-23-alt">
+        <article class="stage" id="stage-8-23-alt" hidden>
           <div class="stage-head">
             <div class="stage-title">
               <span class="stage-badge">8-23～25</span>
@@ -266,7 +279,31 @@
         var tabs = Array.prototype.slice.call(document.querySelectorAll('.chapter-tab'));
         var panels = Array.prototype.slice.call(document.querySelectorAll('.chapter-panel'));
         var contents = Array.prototype.slice.call(document.querySelectorAll('.chapter-content'));
-        function selectChapter(chapter) {
+        var stageOptions = Array.prototype.slice.call(document.querySelectorAll('.stage-option'));
+        var stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
+        var placeholder = document.getElementById('stage-placeholder');
+        var selectedChapter = null;
+        var selectedStage = null;
+
+        function showPlaceholder(text) {
+          if (!placeholder) return;
+          placeholder.textContent = text;
+          placeholder.hidden = false;
+        }
+        function hidePlaceholder() {
+          if (placeholder) placeholder.hidden = true;
+        }
+        function clearStageSelection() {
+          selectedStage = null;
+          stageOptions.forEach(function (btn) {
+            btn.classList.remove('is-active');
+            btn.setAttribute('aria-pressed', 'false');
+          });
+          stages.forEach(function (stage) { stage.hidden = true; });
+          contents.forEach(function (content) { content.hidden = true; });
+        }
+        function selectChapter(chapter, keepStage) {
+          selectedChapter = chapter;
           tabs.forEach(function (tab) {
             var active = tab.getAttribute('data-chapter') === chapter;
             tab.classList.toggle('is-active', active);
@@ -275,19 +312,50 @@
           panels.forEach(function (panel) {
             panel.hidden = panel.getAttribute('data-panel') !== chapter;
           });
-          contents.forEach(function (content) {
-            content.hidden = content.getAttribute('data-content') !== chapter;
+          if (!keepStage) {
+            clearStageSelection();
+            showPlaceholder('已選第 ' + chapter + ' 章，請再選一關，就會顯示那一關的陣容。');
+          }
+        }
+        function selectStage(stageId, shouldScroll) {
+          var target = document.getElementById(stageId);
+          if (!target) return;
+          selectedStage = stageId;
+          stageOptions.forEach(function (btn) {
+            var active = btn.getAttribute('data-stage') === stageId;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
           });
+          // Show only the container for this stage's chapter, and only this card inside it.
+          var container = target.closest('.chapter-content');
+          contents.forEach(function (content) { content.hidden = content !== container; });
+          stages.forEach(function (stage) { stage.hidden = stage !== target; });
+          hidePlaceholder();
+          if (shouldScroll) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
         tabs.forEach(function (tab) {
           tab.addEventListener('click', function () {
-            selectChapter(tab.getAttribute('data-chapter'));
+            selectChapter(tab.getAttribute('data-chapter'), false);
           });
         });
-        // If the URL points at a stage (e.g. #stage-8-20), make sure its chapter is shown.
+        stageOptions.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectStage(btn.getAttribute('data-stage'), true);
+          });
+        });
+        // Deep link: #stage-8-20 etc. opens that chapter + that stage directly.
         var hash = window.location.hash || '';
-        var match = hash.match(/^#stage-(\d+)-/);
-        if (match) selectChapter(match[1]);
+        var match = hash.match(/^#(stage-(\d+)-.+)$/);
+        if (match && document.getElementById(match[1])) {
+          selectChapter(match[2], true);
+          selectStage(match[1], false);
+        } else {
+          // Initial state: nothing selected yet — no stage list, no cards.
+          clearStageSelection();
+          showPlaceholder('先選章節，再選關卡，就會顯示那一關的陣容。');
+        }
       })();
     </script>
   </body>
