@@ -188,17 +188,17 @@
           <div class="index-list" role="group" aria-label="選擇關卡">
             <button type="button" class="stage-option" data-stage="stage-8-20" aria-pressed="false">
               <span class="stage-badge">8-20～22</span>
-              <span class="t">第 8 章 · 第 20～22 關<span class="s">Lv 150 過關 · 15 隻上陣</span></span>
+              <span class="t">第 8 章 · 第 20～22 關<span class="s">Lv 150 過關</span></span>
               <span class="pill done">已過關</span>
             </button>
             <button type="button" class="stage-option" data-stage="stage-8-23" aria-pressed="false">
               <span class="stage-badge">8-23</span>
-              <span class="t">第 8 章 · 第 23 關<span class="s">Lv 150 過關 · 15 隻上陣</span></span>
+              <span class="t">第 8 章 · 第 23 關<span class="s">Lv 150 過關</span></span>
               <span class="pill done">已過關</span>
             </button>
             <button type="button" class="stage-option" data-stage="stage-8-23-alt" aria-pressed="false">
               <span class="stage-badge">8-23～25</span>
-              <span class="t">第 8 章 · 第 23～25 關<span class="s">Lv 150 過關 · 15 隻上陣</span></span>
+              <span class="t">第 8 章 · 第 23～25 關<span class="s">Lv 150 過關</span></span>
               <span class="pill done">已過關</span>
             </button>
           </div>
@@ -222,7 +222,6 @@
             </div>
             <div class="meta">
               <span>玩家等級 <b class="num">Lv 150</b></span>
-              <span>上陣 <b class="num">15 / 15</b></span>
             </div>
           </div>
 
@@ -242,7 +241,6 @@
             </div>
             <div class="meta">
               <span>玩家等級 <b class="num">Lv 150</b></span>
-              <span>上陣 <b class="num">15 / 15</b></span>
             </div>
           </div>
 
@@ -262,7 +260,6 @@
             </div>
             <div class="meta">
               <span>玩家等級 <b class="num">Lv 150</b></span>
-              <span>上陣 <b class="num">15 / 15</b></span>
             </div>
           </div>
 
@@ -335,9 +332,25 @@
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         }
+        function deselectChapter() {
+          selectedChapter = null;
+          tabs.forEach(function (tab) {
+            tab.classList.remove('is-active');
+            tab.setAttribute('aria-selected', 'false');
+          });
+          panels.forEach(function (panel) { panel.hidden = true; });
+          clearStageSelection();
+          showPlaceholder('先選章節，再選關卡，就會顯示那一關的陣容。');
+        }
         tabs.forEach(function (tab) {
           tab.addEventListener('click', function () {
-            selectChapter(tab.getAttribute('data-chapter'), false);
+            var chapter = tab.getAttribute('data-chapter');
+            // Re-clicking the already-selected chapter toggles it off and clears the stage selection.
+            if (chapter === selectedChapter) {
+              deselectChapter();
+              return;
+            }
+            selectChapter(chapter, false);
           });
         });
         stageOptions.forEach(function (btn) {
