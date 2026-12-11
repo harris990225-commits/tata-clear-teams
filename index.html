@@ -580,23 +580,41 @@
   
 <script>
 (function(){
+  var cache = {};
+  function loadImg(img){
+    if(!img || img.dataset.loaded) return;
+    var f = img.dataset.imageFile;
+    img.dataset.loaded = '1';
+    if(cache[f]){ img.src = cache[f]; return; }
+    fetch(f).then(function(r){ return r.text(); }).then(function(b64){
+      var u = 'data:image/jpeg;base64,' + b64.trim();
+      cache[f] = u; img.src = u;
+    }).catch(function(){ delete img.dataset.loaded; });
+  }
   function loadVisible(){
     document.querySelectorAll('article[id^="stage-"] img[data-image-file]').forEach(function(img){
       var card = img.closest('article');
-      if(!card) return;
-      if(card.hidden) return;
+      if(!card || card.hidden) return;
       if(getComputedStyle(card).display === 'none') return;
-      if(img.dataset.loaded) return;
-      img.dataset.loaded = '1';
-      fetch(img.dataset.imageFile).then(function(r){ return r.text(); }).then(function(b64){
-        img.src = 'data:image/jpeg;base64,' + b64.trim();
-      }).catch(function(){ delete img.dataset.loaded; });
+      loadImg(img);
     });
   }
-  document.addEventListener('click', function(){ setTimeout(loadVisible, 50); });
+  document.addEventListener('click', function(){ loadVisible(); setTimeout(loadVisible, 100); }, true);
   window.addEventListener('hashchange', function(){ setTimeout(loadVisible, 50); });
-  setInterval(loadVisible, 500);
+  setInterval(loadVisible, 100);
   loadVisible();
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      document.querySelectorAll('article[id^="stage-"] img[data-image-file]').forEach(function(img){
+        var f = img.dataset.imageFile;
+        if(cache[f]) return;
+        fetch(f).then(function(r){ return r.text(); }).then(function(b64){
+          cache[f] = 'data:image/jpeg;base64,' + b64.trim();
+          if(img.dataset.loaded) img.src = cache[f];
+        }).catch(function(){});
+      });
+    }, 800);
+  });
 })();
 </script>
 </body>
